@@ -1,40 +1,40 @@
-/* Design System & CSS Variables */
+/* Design System & CSS Variables — Tema Rosa Pastel */
 :root {
     --font-primary: 'Outfit', sans-serif;
     
-    /* Dark Theme Colors */
-    --bg-app: #080b11;
-    --bg-sidebar: #0e1322;
-    --panel-bg: rgba(18, 24, 41, 0.65);
-    --panel-border: rgba(255, 255, 255, 0.07);
-    --panel-glow: rgba(99, 102, 241, 0.03);
+    /* Pastel Pink Theme Colors */
+    --bg-app: #fce4ec;              /* Rosa pastel suave */
+    --bg-sidebar: #f8bbd0;          /* Rosa pastel ligeramente más profundo */
+    --panel-bg: rgba(255, 240, 245, 0.70);
+    --panel-border: rgba(216, 120, 160, 0.20);
+    --panel-glow: rgba(236, 72, 153, 0.04);
     
-    --text-primary: #f8fafc;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
+    --text-primary: #5b1a38;        /* Rosa vino profundo para títulos */
+    --text-secondary: #9b4471;      /* Rosa medio para texto secundario */
+    --text-muted: #c4789a;          /* Rosa claro para texto apagado */
     
     /* Financial Intent Colors (Accents) */
-    --color-income: #10b981; /* Emerald */
-    --color-income-glow: rgba(16, 185, 129, 0.15);
-    --color-expense: #f43f5e; /* Rose */
-    --color-expense-glow: rgba(244, 63, 94, 0.15);
-    --color-debt: #f59e0b; /* Amber */
-    --color-debt-glow: rgba(245, 158, 11, 0.15);
+    --color-income: #2d9a6b;        /* Verde esmeralda cálido */
+    --color-income-glow: rgba(45, 154, 107, 0.15);
+    --color-expense: #d63b6e;       /* Rosa intenso (gasto) */
+    --color-expense-glow: rgba(214, 59, 110, 0.15);
+    --color-debt: #c47a1e;          /* Ámbar cálido (deudas) */
+    --color-debt-glow: rgba(196, 122, 30, 0.15);
     
-    --accent-primary: #6366f1; /* Indigo */
-    --accent-primary-hover: #4f46e5;
-    --accent-purple: #a855f7; /* Violet */
-    --accent-purple-glow: rgba(168, 85, 247, 0.15);
+    --accent-primary: #c2185b;      /* Rosa fucsia vibrante */
+    --accent-primary-hover: #ad1457;
+    --accent-purple: #e91e8c;       /* Rosa magenta brillante */
+    --accent-purple-glow: rgba(233, 30, 140, 0.15);
     
-    /* Card Gradients */
-    --grad-balance: linear-gradient(135deg, #1e1b4b 0%, #311042 100%);
-    --grad-income: linear-gradient(135deg, #064e3b 0%, #111827 100%);
-    --grad-expense: linear-gradient(135deg, #4c0519 0%, #111827 100%);
-    --grad-debt: linear-gradient(135deg, #451a03 0%, #111827 100%);
+    /* Card Gradients — tonos rosa pasteles con profundidad */
+    --grad-balance: linear-gradient(135deg, #f48fb1 0%, #e91e8c22 100%);
+    --grad-income: linear-gradient(135deg, #b2dfdb 0%, #e8f5e9 100%);
+    --grad-expense: linear-gradient(135deg, #f8bbd0 0%, #fce4ec 100%);
+    --grad-debt: linear-gradient(135deg, #ffe0b2 0%, #fff8e1 100%);
     
     /* Shadow & Glass Effects */
-    --shadow-main: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
-    --shadow-glow: 0 0 20px 2px rgba(99, 102, 241, 0.1);
+    --shadow-main: 0 10px 30px -10px rgba(180, 60, 110, 0.20);
+    --shadow-glow: 0 0 20px 2px rgba(194, 24, 91, 0.10);
     --glass-blur: blur(16px);
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -58,8 +58,8 @@ body {
 .app-container {
     display: flex;
     min-height: 100vh;
-    background: radial-gradient(circle at 70% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
-                radial-gradient(circle at 10% 80%, rgba(168, 85, 247, 0.05) 0%, transparent 40%);
+    background: radial-gradient(circle at 70% 15%, rgba(244, 143, 177, 0.35) 0%, transparent 55%),
+                radial-gradient(circle at 10% 85%, rgba(233, 30, 140, 0.12) 0%, transparent 45%);
 }
 
 /* Sidebar Styling */
@@ -609,7 +609,7 @@ body {
 }
 
 .badge-tag {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: rgba(194, 24, 91, 0.08);
     color: var(--text-secondary);
     border: 1px solid var(--panel-border);
 }
@@ -669,7 +669,7 @@ body {
 .accordion-node {
     border: 1px solid var(--panel-border);
     border-radius: 12px;
-    background-color: rgba(255, 255, 255, 0.015);
+    background-color: rgba(255, 255, 255, 0.35);
     overflow: hidden;
     transition: var(--transition-smooth);
 }
@@ -805,7 +805,7 @@ body {
 
 /* Debts Card styling */
 .debt-item-card {
-    background-color: rgba(255, 255, 255, 0.02);
+    background-color: rgba(255, 255, 255, 0.45);
     border: 1px solid var(--panel-border);
     border-radius: 12px;
     padding: 18px;
@@ -858,7 +858,7 @@ body {
 }
 
 .progress-bar-container {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: rgba(194, 24, 91, 0.10);
     height: 6px;
     border-radius: 4px;
     overflow: hidden;
@@ -896,7 +896,7 @@ body {
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: rgba(4, 6, 11, 0.75);
+    background-color: rgba(180, 60, 110, 0.30);
     backdrop-filter: blur(10px);
     z-index: 1000;
     display: none;
@@ -912,12 +912,12 @@ body {
 }
 
 .modal {
-    background-color: #0e1322;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: #fff0f5;
+    border: 1px solid rgba(216, 120, 160, 0.30);
     border-radius: 20px;
     width: 100%;
     max-width: 520px;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), var(--shadow-glow);
+    box-shadow: 0 25px 50px -12px rgba(180, 60, 110, 0.25), var(--shadow-glow);
     overflow: hidden;
     transform: translateY(20px) scale(0.95);
     transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
@@ -950,7 +950,7 @@ body {
 }
 
 .modal-close:hover {
-    color: white;
+    color: var(--text-primary);
 }
 
 .modal-body {
@@ -966,7 +966,7 @@ body {
     display: flex;
     justify-content: flex-end;
     gap: 12px;
-    background-color: rgba(0, 0, 0, 0.1);
+    background-color: rgba(244, 143, 177, 0.10);
 }
 
 /* Modals Form Layouts */
@@ -999,7 +999,7 @@ body {
 /* Custom Toggle Switch buttons for modal forms */
 .toggle-buttons {
     display: flex;
-    background-color: rgba(255, 255, 255, 0.03);
+    background-color: rgba(244, 143, 177, 0.15);
     border: 1px solid var(--panel-border);
     border-radius: 10px;
     padding: 4px;
@@ -1018,14 +1018,14 @@ body {
 }
 
 .toggle-btn:hover {
-    color: white;
-    background-color: rgba(255, 255, 255, 0.02);
+    color: var(--text-primary);
+    background-color: rgba(194, 24, 91, 0.08);
 }
 
 .toggle-btn.active {
     background-color: var(--accent-primary);
     color: white;
-    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.2);
+    box-shadow: 0 4px 10px rgba(194, 24, 91, 0.25);
 }
 
 #label-type-ingreso.active {
@@ -1069,7 +1069,7 @@ body {
 
 /* Debt Actions Modal Details */
 .debt-detail-info {
-    background-color: rgba(255, 255, 255, 0.02);
+    background-color: rgba(255, 240, 245, 0.60);
     border: 1px solid var(--panel-border);
     border-radius: 12px;
     padding: 20px;
@@ -1089,10 +1089,10 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: rgba(0, 0, 0, 0.2);
+    background-color: rgba(248, 187, 208, 0.30);
     padding: 14px;
     border-radius: 8px;
-    border: 1px dashed rgba(255, 255, 255, 0.05);
+    border: 1px dashed rgba(194, 24, 91, 0.20);
 }
 
 .debt-rem-amount-box span {
