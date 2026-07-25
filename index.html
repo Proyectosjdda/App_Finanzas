@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valju Finance | Control Inteligente</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo-icon">
+                    <i data-lucide="pocket-knife"></i>
+                </div>
+                <h2>Valju <span>Finance</span></h2>
+            </div>
+            
+            <nav class="nav-menu">
+                <button class="nav-item active" data-tab="dashboard">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Panel de Control</span>
+                </button>
+                <button class="nav-item" data-tab="transactions">
+                    <i data-lucide="arrow-left-right"></i>
+                    <span>Transacciones</span>
+                </button>
+                <button class="nav-item" data-tab="expenses-cal">
+                    <i data-lucide="calendar-days"></i>
+                    <span>Calendario de Gastos</span>
+                </button>
+                <button class="nav-item" data-tab="debts">
+                    <i data-lucide="landmark"></i>
+                    <span>Control de Deudas</span>
+                </button>
+                <button class="nav-item" data-tab="tips">
+                    <i data-lucide="sparkles"></i>
+                    <span>Mejoras Financieras</span>
+                </button>
+            </nav>
+
+            <div class="user-profile">
+                <div class="avatar">U</div>
+                <div class="user-info">
+                    <h4>Usuario</h4>
+                    <p>Finanzas Personales</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <div class="header-left">
+                    <h1 id="greeting">Hola de nuevo</h1>
+                    <p class="text-secondary" id="current-date-display"></p>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-secondary" id="btn-open-debt-modal">
+                        <i data-lucide="plus"></i> Nueva Deuda
+                    </button>
+                    <button class="btn btn-primary" id="btn-open-tx-modal">
+                        <i data-lucide="plus"></i> Registrar Movimiento
+                    </button>
+                </div>
+            </header>
+
+            <!-- Tabs Containers -->
+            <div class="tab-content-container">
+                
+                <!-- TAB: DASHBOARD -->
+                <section id="tab-dashboard" class="tab-pane active">
+                    <!-- Metric Cards -->
+                    <div class="metrics-grid">
+                        <div class="metric-card balance-card">
+                            <div class="card-header">
+                                <span>Balance Disponible</span>
+                                <i data-lucide="wallet" class="icon-balance"></i>
+                            </div>
+                            <h3 class="amount" id="dash-balance">$0.00</h3>
+                            <div class="card-footer">
+                                <span class="trend positive"><i data-lucide="trending-up"></i> Neto acumulado</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card income-card">
+                            <div class="card-header">
+                                <span>Ingresos del Mes</span>
+                                <i data-lucide="arrow-up-right" class="icon-income"></i>
+                            </div>
+                            <h3 class="amount text-income" id="dash-income">$0.00</h3>
+                            <div class="card-footer">
+                                <span id="dash-income-subtext" class="text-secondary">0 transacciones</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card expense-card">
+                            <div class="card-header">
+                                <span>Gastos del Mes</span>
+                                <i data-lucide="arrow-down-left" class="icon-expense"></i>
+                            </div>
+                            <h3 class="amount text-expense" id="dash-expenses">$0.00</h3>
+                            <div class="card-footer">
+                                <span id="dash-expense-subtext" class="text-secondary">0 transacciones</span>
+                            </div>
+                        </div>
+
+                        <div class="metric-card debt-card">
+                            <div class="card-header">
+                                <span>Deudas Pendientes</span>
+                                <i data-lucide="banknote" class="icon-debt"></i>
+                            </div>
+                            <h3 class="amount text-debt" id="dash-debts">$0.00</h3>
+                            <div class="card-footer">
+                                <span id="dash-debt-subtext" class="text-secondary">0 por pagar</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts & Insights Grid -->
+                    <div class="dashboard-grid">
+                        <!-- Chart 1: Expenses Trend -->
+                        <div class="panel chart-panel">
+                            <div class="panel-header">
+                                <h3>Flujo de Caja Mensual</h3>
+                                <p class="text-secondary">Ingresos vs. Egresos en el año</p>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="chart-cashflow"></canvas>
+                            </div>
+                        </div>
+
+                        <!-- Chart 2: Categories -->
+                        <div class="panel chart-panel">
+                            <div class="panel-header">
+                                <h3>Gastos por Categoría</h3>
+                                <p class="text-secondary">Distribución de egresos registrados</p>
+                            </div>
+                            <div class="chart-container flex-center">
+                                <canvas id="chart-categories"></canvas>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Financial Health Alert Banner -->
+                    <div class="health-banner" id="dash-health-banner">
+                        <div class="health-icon">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <div class="health-details">
+                            <h3>Salud Financiera: <span id="health-score">Calculando...</span></h3>
+                            <p id="health-summary">Carga algunas transacciones para calcular tu puntuación.</p>
+                        </div>
+                        <button class="btn btn-glass" onclick="document.querySelector('[data-tab=tips]').click()">Ver recomendaciones</button>
+                    </div>
+                </section>
+
+                <!-- TAB: TRANSACTIONS -->
+                <section id="tab-transactions" class="tab-pane">
+                    <div class="panel">
+                        <div class="panel-header flex-between flex-wrap gap-md">
+                            <div>
+                                <h3>Historial de Movimientos</h3>
+                                <p class="text-secondary">Registros detallados de ingresos y egresos</p>
+                            </div>
+                            <!-- Filters -->
+                            <div class="filters-container">
+                                <select id="filter-type" class="form-control select-sm">
+                                    <option value="all">Todos los Tipos</option>
+                                    <option value="ingreso">Ingresos</option>
+                                    <option value="egreso">Gastos</option>
+                                </select>
+                                <select id="filter-category" class="form-control select-sm">
+                                    <option value="all">Todas las Categorías</option>
+                                    <option value="gasto innecesario">Gasto Innecesario</option>
+                                    <option value="viaje">Viaje</option>
+                                    <option value="gasto fijo">Gasto Fijo</option>
+                                    <option value="inversión">Inversión</option>
+                                    <option value="ingreso">Ingreso (Otros)</option>
+                                    <option value="salarios">Salario</option>
+                                    <option value="ganancia ocasional">Ganancia Ocasional</option>
+                                    <option value="comida">Comida</option>
+                                    <option value="mercado">Mercado</option>
+                                </select>
+                                <input type="month" id="filter-month" class="form-control select-sm">
+                            </div>
+                        </div>
+
+                        <!-- Transactions Table -->
+                        <div class="table-scroll">
+                            <table class="table" id="transactions-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>Descripción</th>
+                                        <th>Categoría</th>
+                                        <th>Tipo</th>
+                                        <th class="text-right">Valor</th>
+                                        <th class="text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactions-tbody">
+                                    <!-- Dynamic rows -->
+                                </tbody>
+                            </table>
+                            <div class="empty-state" id="tx-empty-state">
+                                <i data-lucide="inbox"></i>
+                                <p>No hay transacciones registradas que coincidan con los filtros.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: EXPENSE CALENDAR -->
+                <section id="tab-expenses-cal" class="tab-pane">
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3>Distribución de Gastos por Períodos</h3>
+                            <p class="text-secondary">Explora tus egresos organizados por Año, Mes, Semana y Día</p>
+                        </div>
+                        <div class="calendar-accordion" id="expenses-calendar-root">
+                            <!-- Hierarchical date tree will render here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: DEBTS CONTROL -->
+                <section id="tab-debts" class="tab-pane">
+                    <div class="debts-dashboard-grid">
+                        <!-- Active Debts Cards -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3>Tus Deudas Activas</h3>
+                                <p class="text-secondary">Control de saldos y progreso de pagos</p>
+                            </div>
+                            <div class="debts-list-container" id="debts-list">
+                                <!-- Cards render dynamically -->
+                            </div>
+                            <div class="empty-state" id="debts-empty-state">
+                                <i data-lucide="check-circle-2"></i>
+                                <p>¡Excelente! No tienes deudas activas registradas.</p>
+                            </div>
+                        </div>
+
+                        <!-- Debt calendar schedule -->
+                        <div class="panel">
+                            <div class="panel-header">
+                                <h3>Calendario de Vencimientos</h3>
+                                <p class="text-secondary">Vencimientos organizados por Año, Mes, Semana y Día</p>
+                            </div>
+                            <div class="calendar-accordion" id="debts-calendar-root">
+                                <!-- Hierarchical debt tree renders here -->
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAB: TIPS -->
+                <section id="tab-tips" class="tab-pane">
+                    <div class="tips-container">
+                        <div class="tips-hero">
+                            <div class="hero-sparkles">
+                                <i data-lucide="sparkles"></i>
+                            </div>
+                            <h2>Asistente de Mejoras Financieras</h2>
+                            <p>Análisis en tiempo real de tus hábitos de gasto para optimizar tu salud financiera.</p>
+                        </div>
+
+                        <div class="tips-grid" id="tips-cards-grid">
+                            <!-- Financial improvement cards will render here -->
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- MODAL: REGISTRAR TRANSACCION -->
+    <div class="modal-backdrop" id="modal-transaction">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 id="modal-tx-title">Registrar Movimiento</h3>
+                <button class="modal-close" id="btn-close-tx-modal">&times;</button>
+            </div>
+            <form id="form-transaction">
+                <div class="modal-body">
+                    <div class="form-group-row">
+                        <div class="form-group flex-1">
+                            <label class="form-label">Tipo de Movimiento</label>
+                            <div class="toggle-buttons">
+                                <label class="toggle-btn active" id="label-type-egreso">
+                                    <input type="radio" name="tx-type" value="egreso" checked style="display:none;">
+                                    Gastos / Egreso
+                                </label>
+                                <label class="toggle-btn" id="label-type-ingreso">
+                                    <input type="radio" name="tx-type" value="ingreso" style="display:none;">
+                                    Ingresos
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="tx-amount">Valor ($)</label>
+                        <input type="number" id="tx-amount" class="form-control" placeholder="0.00" required min="0.01" step="0.01">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="tx-description">Descripción</label>
+                        <input type="text" id="tx-description" class="form-control" placeholder="Ej. Almuerzo ejecutivo, Pago de nómina..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="tx-category">Categoría</label>
+                        <select id="tx-category" class="form-control" required>
+                            <!-- Gastos Category Group -->
+                            <optgroup label="Gastos" id="optgroup-gastos">
+                                <option value="gasto fijo">Gasto Fijo</option>
+                                <option value="comida">Comida</option>
+                                <option value="mercado">Mercado</option>
+                                <option value="viaje">Viaje</option>
+                                <option value="gasto innecesario">Gasto Innecesario</option>
+                                <option value="inversión">Inversión</option>
+                            </optgroup>
+                            <!-- Ingresos Category Group -->
+                            <optgroup label="Ingresos" id="optgroup-ingresos" disabled>
+                                <option value="salarios">Salario</option>
+                                <option value="ganancia ocasional">Ganancia Ocasional</option>
+                                <option value="ingreso">Otro Ingreso</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="tx-date">Fecha</label>
+                        <input type="date" id="tx-date" class="form-control" required>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-glass" id="btn-cancel-tx-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar Registro</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: REGISTRAR DEUDA -->
+    <div class="modal-backdrop" id="modal-debt">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Registrar Nueva Deuda</h3>
+                <button class="modal-close" id="btn-close-debt-modal">&times;</button>
+            </div>
+            <form id="form-debt">
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label class="form-label">Tipo de Deuda</label>
+                        <div class="toggle-buttons">
+                            <label class="toggle-btn active" id="label-debt-type-pay">
+                                <input type="radio" name="debt-direction" value="pay" checked style="display:none;">
+                                Yo Debo (Por Pagar)
+                            </label>
+                            <label class="toggle-btn" id="label-debt-type-collect">
+                                <input type="radio" name="debt-direction" value="collect" style="display:none;">
+                                Me Deben (Por Cobrar)
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="debt-title">Descripción / Concepto</label>
+                        <input type="text" id="debt-title" class="form-control" placeholder="Ej. Préstamo de Banco, Dinero para Luis..." required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="debt-entity">Contacto / Acreedor / Deudor</label>
+                        <input type="text" id="debt-entity" class="form-control" placeholder="Ej. Banco Davivienda, Papá, etc." required>
+                    </div>
+
+                    <div class="form-group-row">
+                        <div class="form-group flex-1">
+                            <label class="form-label" for="debt-amount">Monto Original ($)</label>
+                            <input type="number" id="debt-amount" class="form-control" placeholder="0.00" required min="0.01" step="0.01">
+                        </div>
+                        <div class="form-group flex-1">
+                            <label class="form-label" for="debt-paid">Monto Abonado Inicial ($)</label>
+                            <input type="number" id="debt-paid" class="form-control" placeholder="0.00" value="0" min="0" step="0.01">
+                        </div>
+                    </div>
+
+                    <div class="form-group-row">
+                        <div class="form-group flex-1">
+                            <label class="form-label" for="debt-due-date">Fecha Límite / Primer Pago</label>
+                            <input type="date" id="debt-due-date" class="form-control" required>
+                        </div>
+                        <div class="form-group flex-1">
+                            <label class="form-label" for="debt-periodicity">Periodicidad de Pago</label>
+                            <select id="debt-periodicity" class="form-control" required>
+                                <option value="once">Única vez</option>
+                                <option value="weekly">Semanal</option>
+                                <option value="monthly">Mensual</option>
+                                <option value="yearly">Anual</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-glass" id="btn-cancel-debt-modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Registrar Deuda</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL: DETALLE Y PAGO DE DEUDA -->
+    <div class="modal-backdrop" id="modal-debt-action">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Gestionar Pago de Deuda</h3>
+                <button class="modal-close" id="btn-close-debt-action-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="debt-detail-info">
+                    <h4 id="debt-action-title">Título de la Deuda</h4>
+                    <p class="text-secondary" id="debt-action-entity">Acreedor: Banco</p>
+                    <div class="debt-progress-block">
+                        <div class="flex-between text-sm">
+                            <span>Progreso de Pago</span>
+                            <span id="debt-action-pct">0%</span>
+                        </div>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" id="debt-action-progress-bar" style="width: 0%;"></div>
+                        </div>
+                        <div class="flex-between text-sm mt-xs">
+                            <span id="debt-action-paid">$0.00 abonados</span>
+                            <span id="debt-action-total">de $0.00</span>
+                        </div>
+                    </div>
+                    <div class="debt-rem-amount-box">
+                        <span>Saldo Restante</span>
+                        <h2 id="debt-action-remaining">$0.00</h2>
+                    </div>
+                </div>
+
+                <form id="form-debt-payment">
+                    <input type="hidden" id="debt-action-id">
+                    <div class="form-group">
+                        <label class="form-label" for="debt-pay-amount">Registrar Abono ($)</label>
+                        <input type="number" id="debt-pay-amount" class="form-control" placeholder="0.00" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="debt-pay-register-tx" checked>
+                            Registrar este abono como un gasto en el historial
+                        </label>
+                    </div>
+                    
+                    <div class="action-buttons-stack">
+                        <button type="submit" class="btn btn-primary btn-block">Abonar Saldo</button>
+                        <button type="button" class="btn btn-success btn-block" id="btn-pay-entire-debt">Liquidar Deuda Total</button>
+                        <button type="button" class="btn btn-danger btn-block" id="btn-delete-debt">Eliminar Registro de Deuda</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="js/state.js"></script>
+    <script type="module" src="js/calendar.js"></script>
+    <script type="module" src="js/tips.js"></script>
+    <script type="module" src="js/ui.js"></script>
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
